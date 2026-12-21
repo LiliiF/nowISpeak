@@ -11,9 +11,11 @@
   
   .hero-content {
     z-index: 3;
+    animation: fade-up 650ms ease-out both;
 
     h1 {
-      font-size: 36px;
+      font-size: clamp(1.75rem, 3vw, 2.25rem);
+      line-height: 1.2;
 
       span {
         color: $cor-secundaria;
@@ -30,6 +32,8 @@
         border-radius: 2rem;
         font-weight: 600;
         border: none;
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease;
       }
 
       .hero-button-1 {
@@ -44,9 +48,14 @@
   }
   .hero-image {
     position: relative;
-    // overflow: hidden;
+    margin: 0;
+    animation: fade-up 750ms 100ms ease-out both;
 
     img {
+      display: block;
+      width: clamp(15rem, 28vw, 22rem);
+      aspect-ratio: 1;
+      object-fit: cover;
       position: relative;
       z-index: 3;
       border-radius: 50%;
@@ -122,6 +131,8 @@
       background-color: #fff;
       box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
       text-align: center;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+      animation: fade-up 550ms ease-out both;
 
       h3 {
         color: $cor-secundaria;
@@ -137,10 +148,87 @@
         color: #fff;
       }
     }
+
+    li:nth-child(2) article {
+      animation-delay: 80ms;
+    }
+
+    li:nth-child(3) article {
+      animation-delay: 160ms;
+    }
+
+    li:nth-child(4) article {
+      animation-delay: 240ms;
+    }
+  }
+}
+
+@media (hover: hover) {
+  #hero .hero-actions .hero-button:hover,
+  #beneficios .beneficios-lista li article:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgb(0 0 0 / 18%);
+  }
+}
+
+@media (max-width: 800px) {
+  #hero {
+    min-height: 26rem;
+    height: auto;
+    padding: 2rem 1.5rem;
+
+    .hero-image img {
+      width: clamp(13rem, 30vw, 18rem);
+    }
   }
 }
 
 @media (max-width: 600px) {
+  #hero {
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 0;
+    padding: 3rem 1rem 2rem;
+    text-align: center;
+
+    .hero-content {
+      width: min(100%, 34rem);
+
+      h1 br,
+      p br {
+        display: none;
+      }
+
+      p {
+        margin-top: 0.75rem;
+        font-size: 0.9rem;
+      }
+
+      .hero-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .hero-button {
+        padding: 0.8rem 1rem;
+      }
+    }
+
+    .hero-image img {
+      width: min(62vw, 17rem);
+    }
+
+    .hero-image .hero-boll {
+      width: 7rem;
+      height: 7rem;
+    }
+
+    .hero-background-boll {
+      width: 17rem;
+      height: 17rem;
+    }
+  }
+
   #beneficios {
     .beneficios-lista {
       grid-template-columns: repeat(2, minmax(0, 1fr));
