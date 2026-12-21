@@ -1,0 +1,121 @@
+@use "../../../../style/index" as *;
+
+#cursos {
+  padding-top: 2rem;
+
+  .cursos-header {
+    padding: 0 1rem 2rem;
+    text-align: center;
+
+    p {
+      color: $cor-secundaria;
+      font-size: 0.9rem;
+    }
+
+    h2 {
+      display: inline-block;
+      border-bottom: 1px solid $cor-secundaria;
+      color: $cor-secundaria;
+      font-size: 1.65rem;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+  }
+
+  .cursos-area {
+    padding: 0 1rem 1.5rem;
+    background-color: $cor-principal;
+  }
+
+  .cursos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: min(100%, 970px);
+    margin: 0 auto -1rem;
+    position: relative;
+    top: -1rem;
+  }
+
+  .curso-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-width: 0;
+    padding-bottom: 0.75rem;
+    border-radius: 0.4rem;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 20%);
+
+    figure {
+      margin: 0;
+
+      img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.8;
+        object-fit: cover;
+      }
+
+      figcaption {
+        padding: 0.65rem 0.75rem 0.25rem;
+        color: $cor-secundaria;
+        font-size: 1rem;
+        font-weight: 500;
+      }
+    }
+
+    ul {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0;
+      padding: 0 0.75rem;
+      list-style: none;
+
+      li {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: $cor-secundaria;
+        font-size: 0.75rem;
+
+        p {
+          color: $cor-texto;
+        }
+      }
+    }
+
+    .curso-descricao {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    button {
+      align-self: flex-end;
+      margin: 0 0.75rem;
+      padding: 0.35rem 0.65rem;
+      border: 0;
+      border-radius: 0.25rem;
+      background-color: $cor-secundaria;
+      color: #fff;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.65rem;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  #cursos {
+    .cursos-header {
+      padding-bottom: 1.75rem;
+    }
+
+    .cursos-grid {
+      grid-template-columns: 1fr;
+      width: min(100%, 360px);
+    }
+  }
+}

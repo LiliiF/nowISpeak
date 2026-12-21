@@ -10,7 +10,6 @@ import { Footer } from "./components/footer/footer";
     RouterOutlet,
     Header,
     Inicio,
-    Feedbacks,
     Footer
 ],
   templateUrl: './app.html',
