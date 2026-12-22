@@ -1,0 +1,211 @@
+@use "../../../../style/index" as *;
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 22rem;
+  overflow: hidden;
+  background-color: $cor-principal;
+  border-radius: 0 0 0 4.5rem;
+
+  &::before {
+    position: absolute;
+    top: -8rem;
+    left: -9rem;
+    z-index: -1;
+    width: 23rem;
+    height: 29rem;
+    border-radius: 45% 55% 60% 40%;
+    background: rgb(255 255 255 / 92%);
+    content: "";
+    transform: rotate(-17deg);
+  }
+}
+
+.about-hero-content {
+  display: grid;
+  width: min(100% - 3rem, 810px);
+  min-height: 22rem;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.9fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 4.5rem);
+}
+
+.about-copy {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0;
+  color: #17142e;
+
+  h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.65rem, 3.2vw, 1.95rem);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+
+  h2 span,
+  p span {
+    color: $cor-secundaria;
+  }
+
+  p {
+    margin-top: 0.65rem;
+    font-size: 0.86rem;
+    line-height: 1.48;
+  }
+}
+
+.accent-line {
+  display: block;
+  width: 3.65rem;
+  height: 3px;
+  border-radius: 2px;
+  background: $cor-secundaria;
+}
+
+.accent-line-end {
+  width: 4.5rem;
+  margin-top: 0.85rem;
+}
+
+.portrait-wrap {
+  position: relative;
+  display: grid;
+  width: min(100%, 19.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  justify-self: center;
+}
+
+.about-portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 5px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 12px 24px rgb(75 70 160 / 22%);
+}
+
+.portrait-decoration {
+  position: absolute;
+  width: 7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: $cor-secundaria;
+}
+
+.portrait-decoration-top {
+  top: 0.2rem;
+  left: -2.25rem;
+}
+
+.portrait-decoration-bottom {
+  right: -2rem;
+  bottom: 0.2rem;
+}
+
+.decoration,
+.dot-pattern {
+  position: absolute;
+  pointer-events: none;
+}
+
+.decoration-left {
+  top: 43%;
+  left: -4rem;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border: 1px solid #c9caff;
+  border-radius: 50%;
+}
+
+.decoration-top {
+  top: -3rem;
+  right: -2rem;
+  width: 12rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(180 182 248 / 25%);
+}
+
+.decoration-bottom {
+  right: 12%;
+  bottom: -7rem;
+  width: 20rem;
+  height: 9rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 25%);
+  transform: rotate(-12deg);
+}
+
+.dot-pattern {
+  width: 3rem;
+  height: 2.5rem;
+  background-image: radial-gradient(circle, #9b9cf1 1.5px, transparent 1.7px);
+  background-size: 0.8rem 0.8rem;
+}
+
+.dot-pattern-top {
+  top: 1.7rem;
+  left: 3rem;
+}
+
+.dot-pattern-side {
+  right: 1rem;
+  bottom: 3rem;
+}
+
+@media (min-width: 1200px) {
+  .about-hero-content {
+    width: min(100% - 5rem, 810px);
+  }
+}
+
+@media (max-width: 680px) {
+  .about-hero {
+    min-height: auto;
+    border-radius: 0 0 0 2.5rem;
+  }
+
+  .about-hero-content {
+    width: min(100% - 2.5rem, 34rem);
+    min-height: auto;
+    padding: 2.5rem 0 3rem;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .about-copy {
+    padding: 0;
+
+    p {
+      font-size: 0.9rem;
+    }
+  }
+
+  .portrait-wrap {
+    width: min(68vw, 17rem);
+    grid-row: 1;
+  }
+
+  .portrait-decoration {
+    width: 5rem;
+  }
+
+  .portrait-decoration-top {
+    left: -1.5rem;
+  }
+
+  .portrait-decoration-bottom {
+    right: -1.5rem;
+  }
+
+  .dot-pattern-top {
+    top: 1rem;
+    left: 1rem;
+  }
+}

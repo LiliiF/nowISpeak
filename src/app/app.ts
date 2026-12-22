@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Inicio } from './pages/inicio/inicio';
 import { Footer } from "./components/footer/footer";
+import { About } from './pages/sobre/sobre';
 
 @Component({
   selector: 'app-root',
@@ -10,6 +11,7 @@ import { Footer } from "./components/footer/footer";
     RouterOutlet,
     Header,
     Inicio,
+    About,
     Footer
 ],
   templateUrl: './app.html',
