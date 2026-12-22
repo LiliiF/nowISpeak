@@ -1,0 +1,34 @@
+<main class="registration-page">
+  <section class="registration-card" aria-labelledby="registration-title">
+    <a class="back-link" routerLink="/">← Voltar para o início</a>
+
+    <p class="eyebrow">nowISpeak</p>
+    <h1 id="registration-title">Quero me inscrever</h1>
+    <p class="registration-intro">
+      Preencha seus dados e conte um pouco sobre seu momento com o inglês.
+    </p>
+
+    <form class="registration-form" (submit)="onSubmit($event)">
+      <label for="full-name">Nome completo</label>
+      <input id="full-name" name="name" type="text" autocomplete="name" required>
+
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="phone">Telefone / WhatsApp</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+
+      <label for="english-level">Como você descreveria seu inglês?</label>
+      <select id="english-level" name="englishLevel" required>
+        <option value="" selected disabled>Selecione uma opção</option>
+        <option value="iniciante">Estou começando</option>
+        <option value="basico">Básico</option>
+        <option value="intermediario">Intermediário</option>
+        <option value="avancado">Avançado</option>
+      </select>
+
+      <button type="submit">Enviar inscrição</button>
+      <p class="form-status" role="status" aria-live="polite">{{ statusMessage }}</p>
+    </form>
+  </section>
+</main>
