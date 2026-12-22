@@ -50,7 +50,7 @@
     position: relative;
     margin: 0;
     animation: fade-up 750ms 100ms ease-out both;
-
+    z-index: 3;
     img {
       display: block;
       width: clamp(15rem, 28vw, 22rem);
@@ -222,10 +222,11 @@
       width: 7rem;
       height: 7rem;
     }
-
+    
     .hero-background-boll {
-      width: 17rem;
-      height: 17rem;
+      display: none;
+      // width: 17rem;
+      // height: 17rem;
     }
   }
 
